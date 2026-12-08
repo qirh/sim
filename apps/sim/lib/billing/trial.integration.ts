@@ -488,7 +488,14 @@ describe('the trial usage limit', () => {
     await addSubscription(userId, { status: 'trialing', trialStart: new Date() })
     await syncUsageLimitsFromSubscription(userId)
 
-    await setUsageLimitForCredits('user', userId, { plan: PRO_PLAN, status: 'trialing' }, null, 1)
+    await setUsageLimitForCredits(
+      'user',
+      userId,
+      { plan: PRO_PLAN, status: 'trialing' },
+      null,
+      1,
+      1
+    )
 
     expect(await readLimit(userId)).toBe(PRO_TRIAL_USAGE_LIMIT_DOLLARS + 1)
   })
@@ -508,6 +515,7 @@ describe('the trial usage limit', () => {
       organizationId,
       { plan: PRO_PLAN, status: 'trialing' },
       3,
+      1,
       1
     )
 
